@@ -1,21 +1,5 @@
 # **Trading Bot Development and Deployment Wiki**
 
-## **Table of Contents**
-1. [[Introduction](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#introduction)](#introduction)
-2. [[Setting Up the Trading Bot](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#setting-up-the-trading-bot)](#setting-up-the-trading-bot)
-   - [[Prerequisites](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#prerequisites)](#prerequisites)
-   - [[Environment Setup](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#environment-setup)](#environment-setup)
-3. [[Script Enhancements](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#script-enhancements)](#script-enhancements)
-   - [[Logging Integration](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#logging-integration)](#logging-integration)
-   - [[Dynamic Environment Variable Management](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#dynamic-environment-variable-management)](#dynamic-environment-variable-management)
-4. [[Deploying the Bot on AWS EC2](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#deploying-the-bot-on-aws-ec2)](#deploying-the-bot-on-aws-ec2)
-   - [[Service Configuration](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#service-configuration)](#service-configuration)
-   - [[Debugging Common Issues](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#debugging-common-issues)](#debugging-common-issues)
-5. [[CI/CD Pipeline for GitHub Actions](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#cicd-pipeline-for-github-actions)](#cicd-pipeline-for-github-actions)
-6. [[FAQ](https://chatgpt.com/c/674d1d83-70ac-8013-8b3b-0a328e67e38f#faq)](#faq)
-
----
-
 ## **Introduction**
 This documentation outlines the development and deployment process for a Python-based trading bot using Alpaca's API. The bot utilizes machine learning to make predictions based on historical stock data and executes trades automatically when market conditions meet specific criteria.
 
@@ -28,8 +12,6 @@ This documentation outlines the development and deployment process for a Python-
 2. AWS EC2 instance for hosting the bot.
 3. Alpaca API credentials for paper/live trading.
 4. GitHub repository to manage the bot's code.
-
----
 
 ### **Environment Setup**
 1. **Install Python Dependencies**:
@@ -116,8 +98,6 @@ The bot is configured as a systemd service for automatic execution:
    sudo systemctl enable trading-bot
    ```
 
----
-
 ### **Debugging Common Issues**
 1. **ModuleNotFoundError**:
    - Ensure the virtual environment is used in the service:
@@ -137,8 +117,6 @@ The bot is configured as a systemd service for automatic execution:
 ---
 
 ## **CI/CD Pipeline for GitHub Actions**
-
-The CI/CD pipeline deploys changes automatically to the EC2 instance on every push to the `main` branch.
 
 ### **Workflow Configuration**
 Save the following workflow file as `.github/workflows/deploy.yml`:
@@ -181,18 +159,18 @@ jobs:
 
 ## **FAQ**
 
-### **Q1: How do I debug service failures?**
+### **How do I debug service failures?**
 Use `journalctl` to view detailed logs:
 ```bash
 sudo journalctl -u trading-bot.service -f
 ```
 
-### **Q2: How do I manually test the bot?**
+### **How do I manually test the bot?**
 Run the script manually in the virtual environment:
 ```bash
 source alpaca_env/bin/activate
 python tradingBot_V1.py
 ```
 
-### **Q3: What happens when the market is closed?**
+### **What happens when the market is closed?**
 The bot logs the market status and performs predictions based on historical data without executing trades.
